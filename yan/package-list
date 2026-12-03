@@ -80,6 +80,8 @@ $dokka.location:io.github.xchacha20_poly1305.yan/ScryptRecipient/close/#/Pointin
 $dokka.location:io.github.xchacha20_poly1305.yan/ScryptRecipient/toString/#/PointingToDeclaration/yan/io.github.xchacha20_poly1305.yan/-scrypt-recipient/to-string.html
 $dokka.location:io.github.xchacha20_poly1305.yan/ScryptRecipient/workFactor/#/PointingToDeclaration/yan/io.github.xchacha20_poly1305.yan/-scrypt-recipient/work-factor.html
 $dokka.location:io.github.xchacha20_poly1305.yan/ScryptRecipient/wrap/#kotlin.ByteArray/PointingToDeclaration/yan/io.github.xchacha20_poly1305.yan/-scrypt-recipient/wrap.html
+$dokka.location:io.github.xchacha20_poly1305.yan/ScryptResourceLimitException///PointingToDeclaration/yan/io.github.xchacha20_poly1305.yan/-scrypt-resource-limit-exception/index.html
+$dokka.location:io.github.xchacha20_poly1305.yan/ScryptResourceLimitException/ScryptResourceLimitException/#kotlin.String#kotlin.Throwable?/PointingToDeclaration/yan/io.github.xchacha20_poly1305.yan/-scrypt-resource-limit-exception/-scrypt-resource-limit-exception.html
 $dokka.location:io.github.xchacha20_poly1305.yan/Stanza///PointingToDeclaration/yan/io.github.xchacha20_poly1305.yan/-stanza/index.html
 $dokka.location:io.github.xchacha20_poly1305.yan/Stanza/Stanza/#kotlin.String#kotlin.collections.List[kotlin.String]#kotlin.ByteArray/PointingToDeclaration/yan/io.github.xchacha20_poly1305.yan/-stanza/-stanza.html
 $dokka.location:io.github.xchacha20_poly1305.yan/Stanza/args/#/PointingToDeclaration/yan/io.github.xchacha20_poly1305.yan/-stanza/args.html
