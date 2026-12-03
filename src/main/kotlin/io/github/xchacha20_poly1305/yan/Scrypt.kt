@@ -15,6 +15,9 @@ import java.security.GeneralSecurityException
  * Instances hold sensitive passphrase material and should be closed via [close] when no longer
  * needed. Per the `age` specification, an `scrypt` recipient MUST NOT be mixed with any other
  * recipient when encrypting a file.
+ *
+ * Key derivation is subject to the heap budget described by [ScryptResourceLimitException].
+ * The configured work factor is never automatically reduced to fit the budget.
  */
 public class ScryptRecipient : Recipient, Closeable {
     public companion object {
@@ -29,7 +32,7 @@ public class ScryptRecipient : Recipient, Closeable {
         public const val MIN_WORK_FACTOR: Int = 1
 
         /**
-         * Maximum supported scrypt work factor (`2^30`).
+         * Maximum scrypt work factor parameter (`2^30`), subject to the heap budget at derivation.
          */
         public const val MAX_WORK_FACTOR: Int = 30
 
@@ -127,13 +130,17 @@ public class ScryptRecipient : Recipient, Closeable {
  *
  * Instances hold sensitive passphrase material and should be closed via [close] when no longer
  * needed.
+ *
+ * Key derivation is also subject to the heap budget described by [ScryptResourceLimitException],
+ * even when [maxWorkFactor] is explicitly increased.
  */
 public class ScryptIdentity : Identity, Closeable {
     public companion object {
         /**
-         * Default upper limit for accepted scrypt work factors during decryption (`2^22`).
+         * Default upper limit for accepted scrypt work factors during decryption (`2^18`, ~256 MiB),
+         * matching the default encryption cost. The heap budget may impose a lower effective limit.
          */
-        public const val DEFAULT_MAX_WORK_FACTOR: Int = 22
+        public const val DEFAULT_MAX_WORK_FACTOR: Int = ScryptRecipient.DEFAULT_WORK_FACTOR
     }
 
     private var passphraseUtf8: ByteArray?
@@ -270,6 +277,11 @@ public class ScryptIdentity : Identity, Closeable {
 }
 
 private fun encodeUtf8(chars: CharArray): ByteArray {
+    // age does not require a non-empty passphrase. Empty input remains accepted for now,
+    // but supplies no secret protection; callers must validate it if that is unacceptable.
+    // age also leaves text encoding and malformed-input handling unspecified. Keep the current
+    // replacement behavior for now, despite the risk that an unpaired UTF-16 surrogate becomes
+    // '?' and makes distinct passphrase inputs equivalent. Strict rejection is deferred.
     val buffer: ByteBuffer = StandardCharsets.UTF_8.encode(CharBuffer.wrap(chars))
     val out = ByteArray(buffer.remaining())
     buffer.get(out)

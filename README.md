@@ -70,3 +70,13 @@ ScryptRecipient("correct horse battery staple").use { recipient ->
     }
 }
 ```
+
+Passphrase decryption accepts work factors up to `18` by default, matching the default encryption
+cost of roughly 256 MiB. To decrypt existing files with a higher cost, explicitly set
+`ScryptIdentity(passphrase, maxWorkFactor = ...)`.
+
+Both encryption and decryption check the estimated scrypt workspace, including overhead, against
+half the maximum JVM heap. Requests over that budget throw `ScryptResourceLimitException` before
+key derivation, even with an explicitly configured work factor. Small heaps can therefore reject
+the default encryption cost. Derivations run one at a time within the library to bound concurrent
+workspace use; the configured cost is never automatically reduced.

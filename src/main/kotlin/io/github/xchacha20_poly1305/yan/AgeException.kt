@@ -46,6 +46,20 @@ public class NoMatchingIdentityException(
 ) : AgeException(message, cause)
 
 /**
+ * Thrown before scrypt key derivation when its estimated memory exceeds half the maximum JVM heap.
+ *
+ * Applies to both encryption and decryption, including explicitly configured work factors.
+ * Derivations are serialized within this library to limit concurrent workspace allocation.
+ * This budget leaves heap headroom but cannot account for unrelated application allocations.
+ *
+ * @since 0.1.2
+ */
+public class ScryptResourceLimitException(
+    message: String,
+    cause: Throwable? = null,
+) : AgeException(message, cause)
+
+/**
  * Thrown when the STREAM-encrypted payload fails authentication, is truncated, or has trailing data.
  */
 public class PayloadDecryptionException(
