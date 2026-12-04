@@ -5,11 +5,12 @@ A young and naive Kotlin implementation of the [C2SP age](https://c2sp.org/age) 
 ## Supported Features
 
 - **Post-quantum hybrid (`mlkem768x25519` / X-Wing)**: `HybridIdentity` / `HybridRecipient` (`AGE-SECRET-KEY-PQ-1...` / `age1pq1...`) via Bouncy Castle X-Wing HPKE.
-- **X25519**: `X25519Identity` / `X25519Recipient` (`AGE-SECRET-KEY-1...` / `age1...`).
 - **Passphrase (`scrypt`)**: `ScryptIdentity` / `ScryptRecipient`, using the RFC 7914 scrypt implementation in Bouncy Castle.
 - **Streaming encryption & decryption**: 64 KiB ChaCha20-Poly1305 STREAM chunks via `java.io.InputStream` / `OutputStream` and `ByteArray` convenience APIs.
 - **Strict ASCII armor**: RFC 7468 PEM encoding/decoding (`AGE ENCRYPTED FILE`) via `Armor` or `armor = true`.
 - **Extensible recipient/identity interfaces**: Open `Recipient`, `Identity`, and `Stanza` types (external `age-plugin` subprocess protocol is not included).
+
+Legacy X25519 keys (`X25519Identity` / `X25519Recipient`, `AGE-SECRET-KEY-1...` / `age1...`) remain available for compatibility with existing files and workflows, but are not recommended for new encryption; prefer post-quantum hybrid keys (`HybridIdentity` / `HybridRecipient`) instead (see [age and post-quantum cryptography](https://age-encryption.org/pq-warning)).
 
 ## Gradle Setup
 
