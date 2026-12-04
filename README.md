@@ -81,3 +81,27 @@ half the maximum JVM heap. Requests over that budget throw `ScryptResourceLimitE
 key derivation, even with an explicitly configured work factor. Small heaps can therefore reject
 the default encryption cost. Derivations run one at a time within the library to bound concurrent
 workspace use; the configured cost is never automatically reduced.
+
+## Example CLI
+
+The `:cli` module builds an `age`-compatible example CLI (`yan-cli-<version>.jar`) that uses
+post-quantum hybrid keys (`age1pq1...` / `AGE-SECRET-KEY-PQ-1...`) by default. Prebuilt fat JARs
+are attached to [GitHub Releases](https://github.com/xchacha20-poly1305/yan/releases), or you can
+build one locally:
+
+```shell
+./gradlew :cli:fatJar
+```
+
+```shell
+# Generate a post-quantum hybrid identity (use --x25519 for legacy keys)
+java -jar cli/build/libs/yan-cli-*.jar keygen -o key.txt
+
+# Encrypt (ASCII-armored) and decrypt
+java -jar cli/build/libs/yan-cli-*.jar -e -a -r age1pq1... -o secret.age plain.txt
+java -jar cli/build/libs/yan-cli-*.jar -d -i key.txt -o plain.txt secret.age
+
+# Passphrase encryption (-p) and decryption (reads YAN_PASSPHRASE if no TTY is attached)
+java -jar cli/build/libs/yan-cli-*.jar -p -o secret.age plain.txt
+java -jar cli/build/libs/yan-cli-*.jar -d -o plain.txt secret.age
+```

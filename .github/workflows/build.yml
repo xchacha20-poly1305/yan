@@ -36,7 +36,7 @@ jobs:
         run: echo "ORG_GRADLE_PROJECT_VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - name: Run the JVM tests
         shell: bash
-        run: ./gradlew :test
+        run: ./gradlew :test :cli:test
 
   android-test:
     strategy:
@@ -111,7 +111,10 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Build
         if: github.ref_type == 'branch'
-        run: ./gradlew :assemble
+        run: ./gradlew :assemble :cli:fatJar
+      - name: Build CLI fat JAR
+        if: github.ref_type == 'tag'
+        run: ./gradlew :cli:fatJar -PVERSION_NAME="${GITHUB_REF_NAME#v}"
       - name: Publish to Maven Central
         run: |
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
@@ -137,6 +140,7 @@ jobs:
             *-*) prerelease=(--prerelease) ;;
           esac
           gh release create "$GITHUB_REF_NAME" \
+            "cli/build/libs/yan-cli-${GITHUB_REF_NAME#v}.jar" \
             --title "$GITHUB_REF_NAME" \
             --generate-notes \
             "${prerelease[@]}"

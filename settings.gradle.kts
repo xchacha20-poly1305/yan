@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "yan"
 include(":android-test")
+include(":cli")
