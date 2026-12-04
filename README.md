@@ -24,7 +24,7 @@ Add these entries to `gradle/libs.versions.toml`.
 
 ```toml
 [versions]
-yan = "0.1.1"
+yan = "0.1.2"
 
 [libraries]
 yan = { module = "io.github.xchacha20-poly1305:yan", version.ref = "yan" }
@@ -44,7 +44,7 @@ In your module's `build.gradle.kts`, specify the version with the dependency.
 
 ```kotlin
 dependencies {
-    implementation("io.github.xchacha20-poly1305:yan:0.1.1")
+    implementation("io.github.xchacha20-poly1305:yan:0.1.2")
 }
 ```
 
