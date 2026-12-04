@@ -146,8 +146,8 @@ public object Age {
         } else {
             input
         }
-        val parsed = HeaderFormat.parse(sourceStream)
-        val stanzas = parsed.header.stanzas
+        (val header, val remaining) = HeaderFormat.parse(sourceStream)
+        val stanzas = header.stanzas
 
         if (stanzas.any { it.type == "scrypt" } && stanzas.size != 1) {
             throw HeaderFormatException("scrypt stanza must be the only stanza in the header")
@@ -175,13 +175,13 @@ public object Age {
         var payloadKey: ByteArray? = null
         try {
             val expectedMac = HeaderFormat.computeMac(stanzas, fileKey)
-            if (!CryptoPrimitives.constantTimeEquals(expectedMac, parsed.header.mac)) {
+            if (!CryptoPrimitives.constantTimeEquals(expectedMac, header.mac)) {
                 throw HeaderMacException("Invalid age header MAC")
             }
 
             val payloadNonce = ByteArray(PAYLOAD_NONCE_SIZE)
             val nonceRead = try {
-                CryptoPrimitives.readFullyCompat(parsed.remaining, payloadNonce)
+                CryptoPrimitives.readFullyCompat(remaining, payloadNonce)
             } catch (e: ArmorFormatException) {
                 throw e
             } catch (e: IOException) {
@@ -198,7 +198,7 @@ public object Age {
                 length = 32,
             )
             return StreamDecryptInputStream(
-                src = parsed.remaining,
+                src = remaining,
                 fileKey = CryptoPrimitives.EMPTY_BYTES,
                 preDerivedPayloadKey = payloadKey,
             )
@@ -306,7 +306,7 @@ public object Age {
     ): List<Recipient> {
         val lines = readKeyFileLines(reader, "recipients")
         val recipients = ArrayList<Recipient>()
-        for ((lineNumber, line) in lines) {
+        for ([lineNumber, line] in lines) {
             try {
                 recipients.add(parseRecipient(line))
             } catch (e: KeyFormatException) {
@@ -344,7 +344,7 @@ public object Age {
         val lines = readKeyFileLines(reader, "identities")
         val identities = ArrayList<Identity>()
         try {
-            for ((lineNumber, line) in lines) {
+            for ([lineNumber, line] in lines) {
                 try {
                     identities.add(parseIdentity(line))
                 } catch (e: KeyFormatException) {

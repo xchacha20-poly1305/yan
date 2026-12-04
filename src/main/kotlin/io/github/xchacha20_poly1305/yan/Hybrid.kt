@@ -33,18 +33,18 @@ public class HybridRecipient internal constructor(
         public fun parse(
             encoded: String,
         ): HybridRecipient {
-            val decoded = try {
+            (val hrp, val data, val isUppercase) = try {
                 Bech32.decode(encoded)
             } catch (e: IllegalArgumentException) {
                 throw KeyFormatException("Malformed hybrid recipient", e)
             }
-            if (decoded.hrp != HRP || decoded.isUppercase) {
-                throw KeyFormatException("Invalid hybrid recipient prefix: '${decoded.hrp}'")
+            if (hrp != HRP || isUppercase) {
+                throw KeyFormatException("Invalid hybrid recipient prefix: '$hrp'")
             }
-            if (decoded.data.size != PUBLIC_KEY_SIZE) {
-                throw KeyFormatException("Invalid hybrid recipient key size: ${decoded.data.size}")
+            if (data.size != PUBLIC_KEY_SIZE) {
+                throw KeyFormatException("Invalid hybrid recipient key size: ${data.size}")
             }
-            return HybridRecipient(decoded.data)
+            return HybridRecipient(data)
         }
     }
 

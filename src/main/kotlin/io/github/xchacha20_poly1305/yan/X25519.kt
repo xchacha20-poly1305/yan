@@ -28,18 +28,18 @@ public class X25519Recipient internal constructor(
         public fun parse(
             encoded: String,
         ): X25519Recipient {
-            val decoded = try {
+            (val hrp, val data, val isUppercase) = try {
                 Bech32.decode(encoded)
             } catch (e: IllegalArgumentException) {
                 throw KeyFormatException("Malformed X25519 recipient", e)
             }
-            if (decoded.hrp != HRP || decoded.isUppercase) {
-                throw KeyFormatException("Invalid X25519 recipient prefix: '${decoded.hrp}'")
+            if (hrp != HRP || isUppercase) {
+                throw KeyFormatException("Invalid X25519 recipient prefix: '$hrp'")
             }
-            if (decoded.data.size != KEY_SIZE) {
-                throw KeyFormatException("Invalid X25519 recipient key size: ${decoded.data.size}")
+            if (data.size != KEY_SIZE) {
+                throw KeyFormatException("Invalid X25519 recipient key size: ${data.size}")
             }
-            return X25519Recipient(decoded.data)
+            return X25519Recipient(data)
         }
     }
 
@@ -141,21 +141,21 @@ public class X25519Identity private constructor(
         public fun parse(
             encoded: String,
         ): X25519Identity {
-            val decoded = try {
+            (val hrp, val data, val isUppercase) = try {
                 Bech32.decode(encoded)
             } catch (e: IllegalArgumentException) {
                 throw KeyFormatException("Malformed X25519 secret key", e)
             }
-            if (decoded.hrp != HRP || !decoded.isUppercase) {
-                CryptoPrimitives.zero(decoded.data)
+            if (hrp != HRP || !isUppercase) {
+                CryptoPrimitives.zero(data)
                 throw KeyFormatException("Invalid X25519 secret key prefix")
             }
-            if (decoded.data.size != KEY_SIZE) {
-                CryptoPrimitives.zero(decoded.data)
-                throw KeyFormatException("Invalid X25519 secret key size: ${decoded.data.size}")
+            if (data.size != KEY_SIZE) {
+                CryptoPrimitives.zero(data)
+                throw KeyFormatException("Invalid X25519 secret key size: ${data.size}")
             }
 
-            return X25519Identity(decoded.data)
+            return X25519Identity(data)
         }
     }
 
